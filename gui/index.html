@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mythic Creature Arena — Celestial Edition</title>
+  <link rel="stylesheet" href="style.css?v=6" />
+</head>
+<body>
+  <audio id="bgmAudio" src="assets/bgm.ogg?v=5" loop preload="auto"></audio>
+
+  <!-- ====================================================================== -->
+  <!-- 1. START / LOADING SCREEN (MATCHES REFERENCE IMAGE 3)                  -->
+  <!-- ====================================================================== -->
+  <section id="loadingScreen" class="loading-screen">
+    <div class="start-stage-frame">
+      <img class="start-artwork-img" src="assets/start_bg.jpg?v=5" alt="Mythic Creature Arena Celestial Edition" />
+      <canvas id="loadingScenicCanvas" class="loading-canvas"></canvas>
+
+      <div class="splash-footer">
+        <div id="loadingBarBox" class="loading-bar-box">
+          <div class="loading-status-row">
+            <span id="loadingStatusText">Memuat Mythic Creature Arena...</span>
+            <span id="loadingPercentText">0%</span>
+          </div>
+          <div class="loading-track">
+            <div id="loadingProgressFill" class="loading-fill"></div>
+          </div>
+        </div>
+
+        <button id="btnStartGame" class="btn-start-game hidden" type="button" aria-label="Start Game">
+          <span class="start-wing left" aria-hidden="true"></span>
+          <span class="start-btn-core">
+            <span class="start-star">★</span>
+            <span>START</span>
+            <span class="start-star">★</span>
+          </span>
+          <span class="start-wing right" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 2. MAIN LOBBY SCREEN (MATCHES REFERENCE IMAGE 1)                       -->
+  <!-- ====================================================================== -->
+  <div class="lobby-screen">
+    <div class="lobby-bg" style="background-image: url('assets/lobby_bg.jpg?v=5');"></div>
+    <div class="lobby-vignette"></div>
+
+    <!-- TOP LEFT: Player Profile Plate (NON-CLICKABLE) -->
+    <header class="hud-profile non-interactive" aria-hidden="true">
+      <div class="avatar-hex-wrap">
+        <div class="avatar-frame">
+          <img src="assets/trainer_avatar.jpg?v=5" alt="Player Avatar" />
+        </div>
+        <span class="notif-dot"></span>
+      </div>
+      <div class="profile-banner">
+        <div class="profile-meta">
+          <div class="trainer-name">GogonRevv</div>
+          <div class="trainer-lv-row">Lv. 7</div>
+          <div class="energy-line">⚡ 1,450 / 1,500</div>
+        </div>
+        <div class="profile-crests">
+          <span class="crest-badge gold">★</span>
+          <span class="crest-badge navy">🛡</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- TOP RIGHT: Currency Chips + Audio Controls + System Icons -->
+    <div class="hud-top-right">
+      <div class="currency-row non-interactive" aria-hidden="true">
+        <div class="currency-chip">
+          <span class="coin-disc"></span>
+          <span>3,050</span>
+        </div>
+        <div class="currency-chip">
+          <span class="gem-crystal">◆</span>
+          <span>0</span>
+          <span class="chip-plus">+</span>
+        </div>
+        <div class="currency-chip">
+          <span class="ticket-glyph">🎫</span>
+          <span>12</span>
+          <span class="chip-plus">+</span>
+        </div>
+      </div>
+
+      <div class="audio-controls-row">
+        <button id="btnSfxToggle" class="hud-audio-pill playing" type="button" title="Aktifkan / Matikan Efek Suara">
+          <span id="sfxIcon">🔊</span>
+          <span id="sfxLabel">SFX: ON</span>
+        </button>
+        <button id="btnBgmToggle" class="hud-audio-pill" type="button" title="Putar / Matikan Background Music">
+          <span id="bgmIcon">🎵</span>
+          <span id="bgmLabel">BGM: OFF</span>
+        </button>
+        <div class="mini-hud-square non-interactive" aria-hidden="true">⚙</div>
+        <div class="mini-hud-square non-interactive" aria-hidden="true">✉</div>
+      </div>
+    </div>
+
+    <!-- LEFT SIDEBAR: Quests / Events / Bag / Shop / Friends (NON-CLICKABLE) -->
+    <aside class="left-dock-rail non-interactive" aria-hidden="true">
+      <div class="dock-item">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16l-5-3-5 3V4Z" stroke="#e2e8f0" stroke-width="1.8"/><path d="M9.5 9h5M9.5 12.5h5" stroke="#f2c96d" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Quests</span>
+      </div>
+      <div class="dock-item">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="9" width="16" height="11" rx="2" stroke="#e2e8f0" stroke-width="1.8"/><path d="M3 9h18v3H3V9ZM12 9v11" stroke="#f2c96d" stroke-width="1.7"/><path d="M12 9C9.5 9 8 7.5 8 6c0-1.1.9-2 2-2 1.2 0 2 1.8 2 5Zm0 0c2.5 0 4-1.5 4-3 0-1.1-.9-2-2-2-1.2 0-2 1.8-2 5Z" stroke="#e2e8f0" stroke-width="1.6"/></svg>
+        <span>Events</span>
+      </div>
+      <div class="dock-item">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 9h12l1 11H5L6 9Z" stroke="#e2e8f0" stroke-width="1.8"/><path d="M9 9V7a3 3 0 0 1 6 0v2" stroke="#f2c96d" stroke-width="1.8"/></svg>
+        <span>Bag</span>
+      </div>
+      <div class="dock-item">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 9l1.5-4h13L20 9H4Z" stroke="#f2c96d" stroke-width="1.8"/><path d="M5 9v10h14V9M9.5 19v-5h5v5" stroke="#e2e8f0" stroke-width="1.8"/></svg>
+        <span>Shop</span>
+      </div>
+      <div class="dock-item">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8.5" r="3" stroke="#e2e8f0" stroke-width="1.8"/><circle cx="16.5" cy="9.5" r="2.2" stroke="#f2c96d" stroke-width="1.6"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M14.5 19c.3-2.2 1.8-3.8 4.2-4" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Friends</span>
+      </div>
+    </aside>
+
+    <!-- CENTER STAGE: 3D Avatar + Partner 3D Creature on Reflective Pool -->
+    <main class="center-stage">
+      <div class="stage-bundle">
+        <div class="central-platform" aria-hidden="true">
+          <div class="platform-ring-outer"></div>
+          <div class="platform-ring-inner"></div>
+          <div class="platform-reflection"></div>
+        </div>
+
+        <div class="stage-characters">
+          <div class="trainer-figure">
+            <div class="floor-shadow trainer-shadow"></div>
+            <div id="trainerSpriteContainer" class="trainer-3d-wrap" title="Seret mouse untuk memutar avatar 3D"></div>
+          </div>
+
+          <div class="lead-pokemon-stage" id="leadPokemonStage">
+            <div class="lead-visual-box">
+              <div class="poke-gold-ring" aria-hidden="true"></div>
+              <div class="floor-shadow poke-shadow"></div>
+              <div id="leadElementalWrap" class="lead-fx-shell fx-fire evo-tier-1">
+                <div id="leadEvoBackLayer" class="evo-back-layer"></div>
+                <div id="leadFxLayer" class="fx-layer"></div>
+                <div id="leadSpriteContainer" class="lead-sprite-wrap" title="Seret mouse untuk memutar makhluk 3D"></div>
+                <div id="leadEvoFrontLayer" class="evo-front-layer"></div>
+              </div>
+              <span class="stage-3d-pill">3D · Drag to Rotate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Center Ornate Partner Plaque -->
+        <div class="partner-plaque-wrap">
+          <div class="lead-badge" id="leadEvoBadge">PARTNER · SLOT 1 · GOLDEN HATCHLING</div>
+          <div class="lead-info-tag" id="leadInfoTag">
+            <div class="lead-elem-medallion" id="leadElemGlyph">🔥</div>
+            <div class="lead-plaque-body">
+              <strong id="leadNameText">#1 NAGA EMAS</strong>
+              <div class="lead-sub-stats">
+                <span id="leadMetaText">Lv.12 · Fire/Dragon</span>
+                <span class="hp-stat-readout" id="leadHpText">HP 35 / 35</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT VERTICAL DOCK: Codex / Guild / Creature Management (ACTIVE) / Summon / Rankings -->
+    <nav class="right-icon-bar">
+      <div class="right-tile non-interactive" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4Z" stroke="#e2e8f0" stroke-width="1.7"/><path d="M9 8.5h6M9 12h4.5" stroke="#f2c96d" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Codex</span>
+      </div>
+      <div class="right-tile non-interactive" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 20V7l3-2 4 3 4-3 3 2v13H5Z" stroke="#e2e8f0" stroke-width="1.7"/><path d="M10 20v-5h4v5" stroke="#f2c96d" stroke-width="1.7"/></svg>
+        <span>Guild</span>
+      </div>
+
+      <!-- ONLY CLICKABLE LOBBY MENU: CREATURE MANAGEMENT -->
+      <button id="btnOpenManagement" class="mgmt-active-btn" type="button" title="Buka Panel Creature Management (DLL / MLL / SLL)">
+        <span class="mgmt-pill-text">Creature Management</span>
+        <span class="mgmt-icon-box">
+          <svg class="creature-crest-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 5L24 12L18 19L12 12L18 5Z" stroke="#fde047" stroke-width="2" fill="rgba(251,191,36,0.28)"/>
+            <path d="M6.5 16C10 16 13 18.8 14.5 23C11 23.4 8 21 6.5 16Z" stroke="#fde68a" stroke-width="1.8" fill="rgba(245,158,11,0.22)"/>
+            <path d="M29.5 16C26 16 23 18.8 21.5 23C25 23.4 28 21 29.5 16Z" stroke="#fde68a" stroke-width="1.8" fill="rgba(245,158,11,0.22)"/>
+            <circle cx="18" cy="26" r="4.2" stroke="#f8fafc" stroke-width="1.8" fill="#0c172b"/>
+            <circle cx="18" cy="26" r="1.7" fill="#fbbf24"/>
+          </svg>
+        </span>
+      </button>
+
+      <div class="right-tile non-interactive" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.5" stroke="#e2e8f0" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M12 7l1.4 3.6L17 12l-3.6 1.4L12 17l-1.4-3.6L7 12l3.6-1.4L12 7Z" fill="#f2c96d"/></svg>
+        <span>Summon</span>
+      </div>
+      <div class="right-tile non-interactive" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 5h10v5a5 5 0 0 1-10 0V5Z" stroke="#f2c96d" stroke-width="1.8"/><path d="M7 7H4v2a3 3 0 0 0 3 3M17 7h3v2a3 3 0 0 1-3 3M12 15v4M8.5 19h7" stroke="#e2e8f0" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Rankings</span>
+      </div>
+    </nav>
+
+    <!-- BOTTOM RIGHT: Lobby Search & Ornate Golden Arena Battle CTA (NON-CLICKABLE) -->
+    <footer class="hud-bottom-right non-interactive" aria-hidden="true">
+      <div class="lobby-search-pill">
+        <span>⌕</span>
+        <span>Lobby Search</span>
+      </div>
+      <div class="bottom-cta-row">
+        <div class="event-cal-btn">
+          <span>📅</span>
+          <span class="notif-dot"></span>
+        </div>
+        <div class="unite-battle-btn">
+          <span class="cta-wing-l"></span>
+          <span>ARENA BATTLE</span>
+          <span class="cta-wing-r"></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 3. CREATURE MANAGEMENT MODAL (MATCHES REFERENCE IMAGE 2)               -->
+  <!-- ====================================================================== -->
+  <div id="mgmtModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="mgmt-panel">
+      <div class="mgmt-header">
+        <div class="mgmt-title-block">
+          <div class="mgmt-title-row">
+            <h2>CREATURE MANAGEMENT</h2>
+            <span class="header-spear" aria-hidden="true"></span>
+          </div>
+          <div class="ds-badges">
+            <span class="ds-badge green-dot" id="badgeParty">Party: 0/6</span>
+            <span class="ds-badge" id="badgePcBox">Reserve Vault: 0</span>
+          </div>
+        </div>
+        <button id="btnCloseManagement" class="close-btn" type="button">✕ TUTUP</button>
+      </div>
+
+      <div class="mgmt-tabs">
+        <button class="tab-btn active" data-tab="party" type="button">Party</button>
+        <button class="tab-btn" data-tab="add" type="button">+ Tambah Makhluk</button>
+        <button class="tab-btn" data-tab="moves" type="button">Kelola Skills</button>
+        <button class="tab-btn" data-tab="pcbox" type="button">Reserve Vault</button>
+      </div>
+
+      <div id="toastBanner" class="toast hidden"></div>
+
+      <!-- TAB 1: PARTY -->
+      <section id="tab-party" class="tab-content active">
+        <div class="toolbar">
+          <div class="search-box">
+            <input id="searchInput" type="text" placeholder="Cari ID, Nama, atau Elemen..." />
+            <button id="btnSearch" class="btn-secondary" type="button">Cari</button>
+            <button id="btnResetSearch" class="btn-ghost" type="button">Reset</button>
+          </div>
+          <div class="sort-actions">
+            <button id="btnSortDesc" class="btn-secondary" type="button">Urut Lv ↓</button>
+            <button id="btnSortAsc" class="btn-secondary" type="button">Urut Lv ↑</button>
+          </div>
+        </div>
+
+        <div class="swap-bar">
+          <span>Tukar Posisi Slot:</span>
+          <select id="swapSlot1"></select>
+          <span>⇄</span>
+          <select id="swapSlot2"></select>
+          <button id="btnSwap" class="btn-primary" type="button">Tukar</button>
+        </div>
+
+        <div id="partyGrid" class="party-grid"></div>
+      </section>
+
+      <!-- TAB 2: REGISTRASI MAKHLUK BARU + LIVE PREVIEW (IMAGE 2 LAYOUT) -->
+      <section id="tab-add" class="tab-content">
+        <div class="add-layout">
+          <form id="addPokemonForm" class="add-form">
+            <h3>REGISTRASI MAKHLUK BARU</h3>
+            <div class="form-row-2">
+              <label>ID Makhluk (1–9999)
+                <input id="addId" type="number" min="1" max="9999" value="77" required />
+              </label>
+              <label>Nama Makhluk
+                <input id="addNama" type="text" placeholder="misal: Pearl Horn Kid, Naga Emas..." required />
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label>Elemen / Tipe
+                <select id="addTipe">
+                  <option value="Dragon/Dark">🐉 Dragon/Dark (Naga Ular Abu Emas)</option>
+                  <option value="Ice/Cosmic">🦊 Ice/Cosmic (Rubah Ekor Sembilan)</option>
+                  <option value="Fire/Dragon">🔥 Fire/Dragon (Naga Emas)</option>
+                  <option value="Electric/Light">⚡ Electric/Light (Kucing Mitologi)</option>
+                  <option value="Flying/Grass">🌿 Flying/Grass (Phoenix Hijau Emas)</option>
+                  <option value="Light/Fairy">✨ Light/Fairy (Qilin Putih Emas)</option>
+                </select>
+              </label>
+              <label>Level (1–100 · Evolusi tiap kelipatan 10)
+                <div class="level-input-group">
+                  <input id="addLevel" type="number" min="1" max="100" value="10" required />
+                  <input id="addLevelSlider" type="range" min="1" max="100" value="10" />
+                </div>
+                <div class="quick-lvl-pills" id="quickLvlPills">
+                  <button type="button" class="lvl-pill-btn" data-lv="1">Lv.1</button>
+                  <button type="button" class="lvl-pill-btn active" data-lv="10">Lv.10</button>
+                  <button type="button" class="lvl-pill-btn" data-lv="20">Lv.20</button>
+                  <button type="button" class="lvl-pill-btn" data-lv="30">Lv.30</button>
+                  <button type="button" class="lvl-pill-btn" data-lv="40">Lv.40</button>
+                  <button type="button" class="lvl-pill-btn" data-lv="50">Lv.50</button>
+                  <button type="button" class="lvl-pill-btn" data-lv="60">Lv.60</button>
+                  <button type="button" class="lvl-pill-btn" data-lv="70">Lv.70</button>
+                  <button type="button" class="lvl-pill-btn" data-lv="80">Lv.80</button>
+                  <button type="button" class="lvl-pill-btn" data-lv="90">Lv.90</button>
+                  <button type="button" class="lvl-pill-btn" data-lv="100">Lv.100</button>
+                </div>
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label>Max HP (1–999)
+                <input id="addMaxHp" type="number" min="1" max="999" value="42" required />
+              </label>
+              <label>HP Saat Ini
+                <input id="addHp" type="number" min="0" max="999" value="42" required />
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label>Posisi di Party
+                <select id="addPos">
+                  <option value="last">Slot Terakhir</option>
+                  <option value="first">Slot Pertama (Lead)</option>
+                </select>
+              </label>
+              <label>Jalur Evolusi 3D Mitologi
+                <select id="addSprite">
+                  <option value="naga-abu">Naga Ular Abu Emas (Lv.1 → Lv.100)</option>
+                  <option value="rubah-sembilan">Rubah Ekor Sembilan (Lv.1 → Lv.100)</option>
+                  <option value="naga-emas">Naga Emas (Lv.1 → Lv.100)</option>
+                  <option value="kucing-mitologi">Kucing Mitologi (Lv.1 → Lv.100)</option>
+                  <option value="phoenix-hijau">Phoenix Hijau Emas (Lv.1 → Lv.100)</option>
+                  <option value="qilin-putih">Qilin Putih Emas (Lv.1 → Lv.100)</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset class="optional-move">
+              <legend>Move Awal (Opsional)</legend>
+              <div class="form-row-3">
+                <input id="addMoveId" type="number" min="1" max="9999" placeholder="ID Move (88)" />
+                <input id="addMoveNama" type="text" placeholder="Nama Move (Starlight)" />
+                <input id="addMoveTipe" type="text" placeholder="Elemen (Cahaya)" />
+              </div>
+              <div class="form-row-2">
+                <input id="addMovePower" type="number" min="0" max="300" placeholder="Power (75)" />
+                <input id="addMovePP" type="number" min="1" max="40" placeholder="PP (20)" />
+              </div>
+            </fieldset>
+
+            <button class="btn-primary btn-full btn-gold-cta" type="submit">MASUKKAN KE PARTY ▸</button>
+          </form>
+
+          <!-- Right Preview Panel -->
+          <div class="character-preview-panel">
+            <div class="preview-title">PREVIEW KARAKTER &amp; BENTUK EVOLUSI</div>
+            <div class="preview-pedestal-wrap">
+              <div class="pedestal-halo-rings" aria-hidden="true"></div>
+              <div id="addPreviewStage" class="preview-stage fx-fire evo-tier-1">
+                <div id="addPreviewEvoBack" class="evo-back-layer"></div>
+                <div id="addPreviewFx" class="fx-layer"></div>
+                <div id="addPreviewSprite" class="preview-sprite-inner"></div>
+                <div id="addPreviewEvoFront" class="evo-front-layer"></div>
+              </div>
+              <div class="pedestal-disc" aria-hidden="true"></div>
+            </div>
+
+            <div class="preview-card-meta">
+              <span class="evo-stage-pill" id="previewEvoTag">Evo I · Awakened (Lv.10+)</span>
+              <strong id="previewName">Pearl Horn Kid</strong>
+              <span id="previewDetails">✨ #77 · Lv.10 · Fire/Dragon</span>
+              <button id="btnPreviewCry" class="btn-secondary btn-cry-pill" type="button">🔊 DENGAR SUARA</button>
+            </div>
+            <div class="sprite-quick-grid" id="spriteQuickGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: KELOLA SKILLS -->
+      <section id="tab-moves" class="tab-content">
+        <div class="moves-header">
+          <label>Pilih Makhluk di Party:
+            <select id="movesPokemonSelect"></select>
+          </label>
+        </div>
+        <div class="moves-layout">
+          <div class="moves-list-box">
+            <h4>Daftar Skills Saat Ini (Maks 4)</h4>
+            <div id="movesList"></div>
+          </div>
+          <form id="addMoveForm" class="add-move-form">
+            <h4>Pelajari Skill Baru</h4>
+            <label>ID Skill (1–9999)
+              <input id="mId" type="number" min="1" max="9999" required />
+            </label>
+            <label>Nama Skill
+              <input id="mNama" type="text" placeholder="misal: Solar Flare / Astral Veil" required />
+            </label>
+            <label>Elemen / Tipe Skill
+              <input id="mTipe" type="text" placeholder="misal: Fire / Light / Ice" required />
+            </label>
+            <div class="form-row-2">
+              <label>Power (0–300)
+                <input id="mPower" type="number" min="0" max="300" value="75" required />
+              </label>
+              <label>PP (1–40)
+                <input id="mPP" type="number" min="1" max="40" value="15" required />
+              </label>
+            </div>
+            <button class="btn-primary btn-full btn-gold-cta" type="submit">+ Tambah Skill</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: RESERVE VAULT -->
+      <section id="tab-pcbox" class="tab-content">
+        <p class="pcbox-desc">
+          <strong>Reserve Vault (Singly Linked List)</strong> — simpan cadangan makhluk dan pindahkan ke Party kapan saja (maksimal 6 makhluk di Party).
+        </p>
+        <div id="pcBoxGrid" class="party-grid"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Confirm Send to Reserve Vault Modal -->
+  <div id="fullConfirmModal" class="modal-backdrop hidden">
+    <div class="confirm-box">
+      <h3>Party Penuh (6/6)!</h3>
+      <p>Kapasitas Party sudah penuh. Kirim makhluk ini ke <strong>Reserve Vault</strong>?</p>
+      <div class="confirm-actions">
+        <button id="btnConfirmToBox" class="btn-primary" type="button">Kirim ke Reserve Vault</button>
+        <button id="btnCancelToBox" class="btn-ghost" type="button">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=6"></script>
+</body>
+</html>

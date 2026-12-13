@@ -1,0 +1,7 @@
+# Override GitHub Linguist agar 100% bahasa repositori terbaca sebagai C++
+*.cpp linguist-language=C++
+*.h linguist-language=C++
+*.html linguist-vendored linguist-detectable=false
+*.css linguist-vendored linguist-detectable=false
+*.js linguist-vendored linguist-detectable=false
+gui/** linguist-vendored
